@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills Development Portal - Pragati Engineering College</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #2d3748;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        :root {
+            --pragati-primary: #2c5282;    /* Main brand color */
+            --pragati-secondary: #A23B72;  /* Secondary color */
+            --pragati-accent: #F18F01;     /* Accent color */
+            --pragati-dark: #4a5568;       /* Dark color */
+            --pragati-light: #f7fafc;      /* Light color */
+
+            --pragati-p: #2065b8;   /* Blue for P */
+            --pragati-r: #e53935;   /* Red for r */
+            --pragati-a1: #43a047;  /* Green for a */
+            --pragati-g: #ff9800;   /* Orange for g */
+            --pragati-a2: #43a047;  /* Green again for a */
+            --pragati-t: #e53935;   /* Blue for t */
+            --pragati-i: #2065b8; /* Red for i */
+            --pragati-text: #1a237e; /* Dark blue "Engineering College" */
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            z-index: -1;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .college-header {
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #2c5282;
+        }
+
+        .college-logo {
+            height: 90px;
+            width: auto;
+        }
+
+        .pragati-logo-inline {
+            height: 1em; /* Makes the logo height same as the font size */
+            vertical-align: -0.1em; /* Aligns the logo nicely with the text */
+            margin-right: 8px; /* Adds a little space after the logo */
+        }
+
+        .department-name {
+            color: #2c5282;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .college-name {
+            color: #4a5568;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .pragati-p { color: var(--pragati-p); }
+        .pragati-r { color: var(--pragati-r); }
+        .pragati-a1 { color: var(--pragati-a1); }
+        .pragati-g { color: var(--pragati-g); }
+        .pragati-a2 { color: var(--pragati-a2); }
+        .pragati-t { color: var(--pragati-t); }
+        .pragati-i { color: var(--pragati-i); }
+        .eng-college { 
+            color: var(--pragati-text);
+        }
+
+        .tagline {
+            color: #718096;
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ebf4ff 0%, #c3dafe 100%);
+            padding: 20px 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #2c5282;
+        }
+
+        .highlight h2 {
+            color: #2c5282;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .content-section {
+            margin: 40px 0;
+        }
+
+        .section-title {
+            color: #2c5282;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: #2c5282;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .skill-category {
+            background: linear-gradient(145deg, #f7fafc, #edf2f7);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+            border-top: 4px solid #2c5282;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-category h3 {
+            color: #2c5282;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+
+        .skill-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #2c5282;
+            background: #e7f1ff;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            text-align: center;
+            margin: 0 auto 20px;
+        }
+
+        .skill-list {
+            list-style: none;
+            text-align: left;
+        }
+
+        .skill-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 1.1rem;
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+
+        .skill-list li::before {
+            content: "✓";
+            color: #2c5282;
+            font-weight: bold;
+            margin-right: 15px;
+            background: #e7f1ff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .learn-more-btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #2c5282 0%, #4a5568 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(44, 82, 130, 0.3);
+        }
+
+        .learn-more-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(44, 82, 130, 0.4);
+            background: linear-gradient(135deg, #2b6cb0 0%, #2c5282 100%);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .modal-content {
+            background: rgb(255, 255, 255);
+            max-width: 900px;
+            margin: 40px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgb(8, 54, 118);
+            animation: slideUp 0.5s ease;
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 30px;
+            background: linear-gradient(135deg, #2c5282 0%, #4a5568 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-header i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 40px;
+        }
+
+        .year-timeline {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .year-timeline::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, #2c5282, #4a5568);
+            z-index: 1;
+        }
+
+        .year {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .year-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #2c5282;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0 auto 15px;
+            box-shadow: 0 5px 15px rgba(44, 82, 130, 0.3);
+        }
+
+        .year-title {
+            font-size: 1.2rem;
+            color: #2c5282;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .year-content {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 3px solid #2c5282;
+        }
+
+        .year-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .year-content li {
+            padding: 8px 0;
+            color: #4a5568;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .year-content li::before {
+            content: "•";
+            color: #2c5282;
+            font-weight: bold;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .year-content .project {
+            background: linear-gradient(135deg, #2c5282 0%, #4a5568 100%);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* Chatbot Section */
+        .chatbot-section {
+            background: linear-gradient(135deg, #193c66 0%, #343f53 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 50px 0;
+            text-align: center;
+        }
+
+        .chatbot-title {
+            color: white;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .chatbot-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #e2e8f0;
+            color: #718096;
+        }
+
+        .highlight-name {
+            background: linear-gradient(120deg, #a8e6cf 0%, #dcedc1 100%);
+            padding: 5px 10px;
+            border-radius: 5px;
+            color: #2d3436;
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .department-name { font-size: 2.5rem; }
+            .college-name { font-size: 1.8rem; }
+            .container { padding: 25px; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .modal-body { padding: 25px; }
+            .modal-header h2 { font-size: 2rem; }
+            .chatbot-section { padding: 25px; }
+            .year-timeline { flex-direction: column; }
+            .year-timeline::before { display: none; }
+            .year { margin-bottom: 30px; }
+            .college-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+
+        .expected-outcome {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--pragati-light);
+            border-radius: 12px;
+            border-left: 3px solid var(--pragati-primary);
+        }
+        .expected-outcome h3 {
+            color: var(--pragati-primary);
+            margin-bottom: 15px;
+        }
+        .expected-outcome p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--pragati-dark);
+        }
+
+        .modal-chatbot-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .modal-chatbot-title {
+            color: var(--pragati-primary);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-chatbot-description {
+            color: var(--pragati-dark);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="college-header">
+            <div>
+                <h1 class="department-name">Computer Science And Engineering Department</h1>
+                <h2 class="college-name">
+                    <span class="pragati-p">P</span><span class="pragati-r">r</span><span class="pragati-a1">a</span><span class="pragati-g">g</span><span class="pragati-a2">a</span><span class="pragati-t">t</span><span class="pragati-i">i</span>
+                    <span class="eng-college"> Engineering College(Autonomous)</span>
+                </h2>
+                <p class="tagline">A place to learn • A dream to prosper</p>
+            </div>
+        </header>
+
+        <div class="highlight">
+            <h2>Practical & Career-Oriented Skills</h2>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">Our Skills Development Programs</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-category" data-modal="modal-0">
+                    <i class="fas fa-laptop-code skill-icon"></i>
+                    <h3>Programming & Problem Solving</h3>
+                    <ul class="skill-list">
+                        <li>focus on Competitive programming</li>
+                        <li>Data Structures and Algorithm mastery.</li>
+                        <li>LeetCode,HackerRank,Codechef.</li>
+                    </ul>
+                    <button class="learn-more-btn">Learn More</button>
+                </div>
+
+                <div class="skill-category" data-modal="modal-1">
+                    <i class="fas fa-code skill-icon"></i>
+                    <h3>Development Skills</h3>
+                    <ul class="skill-list">
+                        <li>Web Development</li>
+                        <li>Mobile App Development</li>
+                        <li>Project Development</li>
+                    </ul>
+                    <button class="learn-more-btn">Learn More</button>
+                </div>
+
+                <div class="skill-category" data-modal="modal-2">
+                    <i class="fas fa-users skill-icon"></i>
+                    <h3>Soft Skills</h3>
+                    <ul class="skill-list">
+                        <li>Communication & Presentation</li>
+                        <li>Teamwork & Collaboration</li>
+                        <li>Professional Development</li>
+                    </ul>
+                    <button class="learn-more-btn">Learn More</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chatbot Section -->
+        <div class="chatbot-section">
+            <h2 class="chatbot-title">AI Academic Assistant</h2>
+            <p style="color: rgb(177, 177, 233); font-size: 1.2rem; margin-bottom: 20px;">To Get instant answers for Academic queries</p>
+            <div class="chatbot-container">
+                <iframe
+                    src="https://www.chatbase.co/chatbot-iframe/EUEdOmdF-UVgEm9Xbbgh5"
+                    width="100%"
+                    height="500"
+                    frameborder="0">
+                </iframe>
+            </div>
+        </div>
+
+        <footer>
+            <p><span>✨Vasantha reena Dasareddi✨</span> • Pragati Engineering College CSE Department</p>
+            <p>Transforming Education Through Technology(Supported by Mrs.Dr.D.Uma)</p>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <!-- Programming & Problem Solving Modal -->
+    <div class="modal" id="modal-0">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close">&times;</span>
+                <i class="fas fa-laptop-code"></i>
+                <h2>Programming & Problem Solving</h2>
+            </div>
+            <div class="modal-body">
+                <div class="year-timeline">
+                    <div class="year">
+                        <div class="year-circle">🌱</div>
+                        <div class="year-title">First Year</div>
+                        <div class="year-content">
+                            <ul>
+                                <li>Practice daily one program on HackerRank</li>
+                                <li>Attend LeetCode weekly contests (every Wednesday)</li>
+                                <li>Build strong foundation in C++/java/python with DSA</li>
+                                <li>Focus on basic algorithm patterns</li>
+                                <div class="project">Goal: Solve 100+ problems</div>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="year">
+                        <div class="year-circle">📈</div>
+                        <div class="year-title">Second Year</div>
+                        <div class="year-content">
+                            <ul>
+                                <li>Participate in coding competitions</li>
+                                <li>Solve medium to hard problems regularly</li>
+                                <li>Learn advanced data structures</li>
+                                <li>Start competitive programming seriously</li>
+                                <div class="project">Goal: Reach 3-star rating on CodeChef</div>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="year">
+                        <div class="year-circle">🏆</div>
+                        <div class="year-title">Third Year</div>
+                        <div class="year-content">
+                            <ul>
+                                <li>Master dynamic programming & graphs</li>
+                                <li>Participate in hackathons</li>
+                                <li>Aim for TCS CodeVita or similar competitions</li>
+                                <li>Start mentoring junior students</li>
+                                <div class="project">Goal: Win a hackathon or coding contest</div>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="year">
+                        <div class="year-circle">💼</div>
+                        <div class="year-title">Fourth Year</div>
+                        <div class="year-content">
+                            <ul>
+                                <li>Prepare for technical interviews</li>
+                                <li>Practice company-specific questions</li>
+                                <li>Mock interview practice</li>
+                                <li>Contribute to open source projects</li>
+                                <div class="project">Goal: Secure placement in top product based company</div>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-chatbot-section">
+                    <h3 class="modal-chatbot-title">codeInterview AI</h3>
+                    <p class="modal-chatbot-description">
+                        Practice for your technical interviews with an AI assistant for live coding, DSA, and system design.
+                    </p>
+                    <div class="chatbot-container">
+                        <iframe
+                            src="https://www.chatbase.co/chatbot-iframe/U8mSH1JMo_wS0qLc4Jjc-"
+                            frameborder="0">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Development Skills Modal -->
+    <div class="modal" id="modal-1">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close">&times;</span>
+                <i class="fas fa-code"></i>
+                <h2>Development Skills</h2>
+            </div>
+            <div class="modal-body">
+                <div class="year-timeline">
+                    <div class="year">
+                        <div class="year-circle">💻</div>
+                        <div class="year-title">First Year</div>
+                        <div class="year-content">
+                            <ul>
+                                <li>C/C++ with DSA</li>
+                                <li>HTML, CSS, JavaScript</li>
+                                <li>Git & GitHub</li>
+                                <div class="project">Project: Personal Portfolio</div>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="year">
+                        <div class="year-circle">⚛️</div>
+                        <div class="year-title">Second Year</div>
+                        <div class="year-content">
+                            <ul>
+                                <li>Advanced JavaScript</li>
+                                <li>React.js framework</li>
+                                <li>Responsive design principles</li>
+                                <div class="project">Project: Weather App / E-commerce Frontend</div>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="year">
+                        <div class="year-circle">📱</div>
+                        <div class="year-title">Third Year</div>
+                        <div class="year-content">
+                            <ul>
+                                <li>Node.js + Express.js</li>
+                                <li>Databases: MySQL / MongoDB</li>
+                                <li>Authentication, REST APIs</li>
+                                <div class="project">Project: Full-Stack Blog / Chat App + Internship</div>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="year">
+                        <div class="year-circle">🚀</div>
+                        <div class="year-title">Fourth Year</div>
+                        <div class="year-content">
+                            <ul>
+                                <li>Next.js, Cloud (AWS/Vercel)</li>
+                                <li>System Design basics</li>
+                                <li>Open Source + Resume prep</li>
+                                <div class="project">Project: Full-Stack E-commerce / SaaS app + Placements / Freelancing</div>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expected-outcome">
+                    <h3>Expected Outcome</h3>
+                    <p>
+                        By the end of 4 years, you will be a <strong>proficient full-stack developer</strong> with a portfolio of impressive projects, capable of building, deploying, and maintaining modern web and mobile applications from scratch.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Soft Skills Modal -->
+    <div class="modal" id="modal-2">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close">&times;</span>
+                <i class="fas fa-users"></i>
+                <h2>Soft Skills Development</h2>
+            </div>
+            <div class="modal-body">
+                <div class="year-timeline">
+                    <div class="year">
+                        <div class="year-circle">📖</div>
+                        <div class="year-title">First Year</div>
+                        <div class="year-content">
+                            <ul>
+                                <li>Improve English (speaking & writing)</li>
+                                <li>Public speaking (class presentations)</li>
+                                <li>Active listening & note-taking</li>
+                                <div class="project">Activity: Join clubs / debate / group discussions</div>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="year">
+                        <div class="year-circle">🤝</div>
+                        <div class="year-title">Second Year</div>
+                        <div class="year-content">
+                            <ul>
+                                <li>Team work</li>
+                                <li>Learn collaboration & leadership</li>
+                                <li>Time management & discipline</li>
+                                <div class="project">Activity: Organize small events / hackathons</div>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="year">
+                        <div class="year-circle">🌐</div>
+                        <div class="year-title">Third Year</div>
+                        <div class="year-content">
+                            <ul>
+                                <li>Networking (LinkedIn, events)</li>
+                                <li>Resume & email writing</li>
+                                <li>Interview etiquette & body language</li>
+                                <div class="project">Activity: Internship → practice workplace communication</div>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="year">
+                        <div class="year-circle">🎯</div>
+                        <div class="year-title">Fourth Year</div>
+                        <div class="year-content">
+                            <ul>
+                                <li>Negotiation & decision making</li>
+                                <li>Stress & conflict management</li>
+                                <li>Adaptability & problem-solving</li>
+                                <div class="project">Activity: Mock interviews + Placement training</div>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="expected-outcome">
+                    <h3>Expected Outcome</h3>
+                    <p>
+                        By the end of 4 years, you'll have <strong>excellent communication skills, leadership qualities, and professional presence</strong> that will make you stand out in interviews and workplace environments.
+                    </p>
+                </div>
+
+                <div class="modal-chatbot-section">
+                    <h3 class="modal-chatbot-title">Skillforge.AI</h3>                    <p class="modal-chatbot-description">
+                       Mock Interviews - Real practice with instant feedback,Group Discussions - Team communication training,Debate Sessions - Argument building & critical thinking,Resume Help - Professional profile optimization,Body Language - Non-verbal communication analysis
+                    </p>
+                    <div class="chatbot-container">
+                        <iframe
+                            src="https://www.chatbase.co/chatbot-iframe/YpknWGxw_JtFsWPt0GpZf"
+                            frameborder="0">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const skillCategories = document.querySelectorAll('.skill-category');
+            const modals = document.querySelectorAll('.modal');
+            const closeButtons = document.querySelectorAll('.close');
+            const learnMoreBtns = document.querySelectorAll('.learn-more-btn');
+            
+            function openModal(modalId) {
+                document.getElementById(modalId).style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+            
+            function closeModal() {
+                modals.forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                document.body.style.overflow = 'auto';
+            }
+            
+            skillCategories.forEach(category => {
+                category.addEventListener('click', function() {
+                    const modalId = this.getAttribute('data-modal');
+                    openModal(modalId);
+                });
+            });
+            
+            learnMoreBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    // This is crucial: it stops the click from also triggering the parent card's listener.
+                    e.stopPropagation();
+                    const parentCategory = this.closest('.skill-category');
+                    if (parentCategory) {
+                        const modalId = parentCategory.getAttribute('data-modal');
+                        openModal(modalId);
+                    }
+                });
+            });
+            
+            closeButtons.forEach(button => {
+                button.addEventListener('click', closeModal);
+            });
+            
+            modals.forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeModal();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
